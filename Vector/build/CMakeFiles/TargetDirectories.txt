@@ -1,3 +1,0 @@
-/home/charanteja/Projects/C++/STL_replication/Vector/build/CMakeFiles/Vector.dir
-/home/charanteja/Projects/C++/STL_replication/Vector/build/CMakeFiles/edit_cache.dir
-/home/charanteja/Projects/C++/STL_replication/Vector/build/CMakeFiles/rebuild_cache.dir

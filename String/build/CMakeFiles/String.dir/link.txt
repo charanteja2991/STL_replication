@@ -1,1 +1,0 @@
-/usr/bin/c++ -g -Wl,--dependency-file=CMakeFiles/String.dir/link.d CMakeFiles/String.dir/src/String.cpp.o CMakeFiles/String.dir/src/main.cpp.o -o String
