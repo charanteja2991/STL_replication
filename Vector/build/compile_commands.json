@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/home/charanteja/Projects/C++/STL_replication/Vector/build",
+  "command": "/usr/bin/c++  -I/home/charanteja/Projects/C++/STL_replication/Vector/include -g -std=gnu++11 -o CMakeFiles/Vector.dir/src/Vector.cpp.o -c /home/charanteja/Projects/C++/STL_replication/Vector/src/Vector.cpp",
+  "file": "/home/charanteja/Projects/C++/STL_replication/Vector/src/Vector.cpp",
+  "output": "CMakeFiles/Vector.dir/src/Vector.cpp.o"
+},
+{
+  "directory": "/home/charanteja/Projects/C++/STL_replication/Vector/build",
+  "command": "/usr/bin/c++  -I/home/charanteja/Projects/C++/STL_replication/Vector/include -g -std=gnu++11 -o CMakeFiles/Vector.dir/src/main.cpp.o -c /home/charanteja/Projects/C++/STL_replication/Vector/src/main.cpp",
+  "file": "/home/charanteja/Projects/C++/STL_replication/Vector/src/main.cpp",
+  "output": "CMakeFiles/Vector.dir/src/main.cpp.o"
+}
+]

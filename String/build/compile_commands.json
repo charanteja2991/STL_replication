@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/home/charanteja/Projects/C++/STL_replication/String/build",
+  "command": "/usr/bin/c++  -I/home/charanteja/Projects/C++/STL_replication/String/include -g -std=gnu++11 -o CMakeFiles/String.dir/src/String.cpp.o -c /home/charanteja/Projects/C++/STL_replication/String/src/String.cpp",
+  "file": "/home/charanteja/Projects/C++/STL_replication/String/src/String.cpp",
+  "output": "CMakeFiles/String.dir/src/String.cpp.o"
+},
+{
+  "directory": "/home/charanteja/Projects/C++/STL_replication/String/build",
+  "command": "/usr/bin/c++  -I/home/charanteja/Projects/C++/STL_replication/String/include -g -std=gnu++11 -o CMakeFiles/String.dir/src/main.cpp.o -c /home/charanteja/Projects/C++/STL_replication/String/src/main.cpp",
+  "file": "/home/charanteja/Projects/C++/STL_replication/String/src/main.cpp",
+  "output": "CMakeFiles/String.dir/src/main.cpp.o"
+}
+]
