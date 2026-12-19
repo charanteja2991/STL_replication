@@ -1,18 +1,61 @@
 #pragma once
-#include <cstdlib>
+#include <utility>
 
-template <class data_type>
-struct Vector
+using uint = unsigned int;
+
+template <class data_type> struct Vector
 {
-    Vector();                  // default constructor
-    Vector(const Vector &);    // copy constructor
-    Vector(data_type, size_t); // takes in the data and size how much to reserve
-    ~Vector() noexcept;
 
-    void push_back(data_type);
+    Vector() : array(nullptr), last_index(array), last_valid_data_index(array)
+    {
+    }
+
+    void push_back(data_type data)
+    {
+        if (last_valid_data_index == last_index)
+        {
+            increase_capacity();
+        }
+
+        ++last_valid_data_index;
+        *last_valid_data_index = data;
+    }
+
+    uint size()
+    {
+        return last_valid_data_index - array;
+    }
+
+    uint capacity()
+    {
+        return last_index - array;
+    }
+
+    ~Vector()
+    {
+        if (!array)
+            delete[] array;
+    }
 
   private:
-    data_type *array, *first_index, *last_index;
+    data_type *array, *last_index, *last_valid_data_index;
 
-    void increase_size();
+    void increase_capacity()
+    {
+        uint old_cap = last_index - array;
+        uint new_cap = 2 * old_cap;
+
+        data_type *new_array = new data_type[new_cap];
+
+        for (uint index = 0; index < old_cap; index++)
+        {
+            new_array[index] = std::move(array[index]);
+        }
+
+        delete[] array;
+
+        array = new_array;
+        last_valid_data_index = &new_array[old_cap];
+        last_index = &array[new_cap - 1];
+    }
 };

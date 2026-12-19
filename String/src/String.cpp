@@ -4,9 +4,13 @@
 using uint = unsigned int;
 
 // default constructor
-String::String() : the_string(nullptr), last_index(nullptr) {}
+String::String()
+    : the_string(nullptr), last_index(the_string), last_char(the_string)
+{
+}
 
-/****************** COPY CONSTRUCTOR AND CONSTRUCTOR FOR CONST CHAR *******************/
+/****************** COPY CONSTRUCTOR AND CONSTRUCTOR FOR CONST CHAR
+ * *******************/
 
 String::String(const String &other_string)
 {
@@ -18,7 +22,7 @@ String::String(const String &other_string)
     }
 
     the_string[other_string.size()] = '\0';
-    last_index = &the_string[other_string.size()];
+    last_index = &the_string[other_string.size() - 1];
 }
 
 String::String(const char *other_const_char)
@@ -36,7 +40,8 @@ String::String(const char *other_const_char)
 
 /*************************************************************************************/
 
-/************* COPY ASSIGNMENT AND ASSIGNMENT OVERLOAD FOR CONST CHAR ****************/
+/************* COPY ASSIGNMENT AND ASSIGNMENT OVERLOAD FOR CONST CHAR
+ * ****************/
 
 String &String::operator=(const String &other_string)
 {
@@ -50,7 +55,7 @@ String &String::operator=(const String &other_string)
     }
 
     the_string[other_string.size()] = '\0';
-    last_index = &the_string[other_string.size()];
+    last_index = &the_string[other_string.size() + 1];
 
     return *this;
 }
@@ -67,14 +72,37 @@ String &String::operator=(const char *other_const_char)
     }
 
     the_string[strlen(other_const_char)] = '\0';
-    last_index = &the_string[strlen(other_const_char)];
+    last_index = &the_string[strlen(other_const_char) + 1];
 
     return *this;
 }
 
 /*************************************************************************************/
 
-/**************** COUT AND CIN SUPPORT ***********************************************/
+/*************************************************************************************/
+String &String::operator+=(const String &other_string)
+{
+    if (capacity() < size() + other_string.size())
+    {
+        increase_capacity(other_string.size() / size())
+    }
+
+    return *this;
+}
+
+String &String::operator+=(const char *other_const_char)
+{
+    return *this;
+}
+/*************************************************************************************/
+
+char &String::operator[](uint index) const
+{
+    return the_string[index];
+}
+
+/**************** COUT AND CIN SUPPORT
+ * ***********************************************/
 
 std::ostream &operator<<(std::ostream &out, const String &str)
 {
@@ -90,11 +118,6 @@ std::istream &operator>>(std::istream &in, const String &str)
 
 /*************************************************************************************/
 
-char &String::operator[](uint index) const
-{
-    return the_string[index];
-}
-
 // destructor
 String::~String() noexcept
 {
@@ -104,12 +127,18 @@ String::~String() noexcept
 
 unsigned int String::size() const
 {
+    return last_char - the_string;
+}
+
+unsigned int String::capacity() const
+{
     return last_index - the_string;
 }
 
-void String::increase_capacity() noexcept
+void String::increase_capacity(uint increase_by) noexcept
 {
-    uint old_capacity = (last_index - the_string), new_capacity = 2 * old_capacity;
+    uint old_capacity = (last_index - the_string),
+         new_capacity = increase_by * old_capacity;
     char *new_string = new char[new_capacity];
 
     for (uint index = 0; index < old_capacity; index++)

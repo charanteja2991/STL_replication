@@ -12,7 +12,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set (SRCS
     include/Vector.hpp
-    src/Vector.cpp
     src/main.cpp
 )
 
