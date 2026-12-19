@@ -1,11 +1,15 @@
 #include "String.hpp"
-#include <iostream>
 #include <string>
 
 int main()
 {
     String s = "abcd";
-    std::string S = "a";
+    s = "hehehee";
+    std::cout << s << " " << s.size();
 
-    std::cout << s[100];
+    String s1 = "this is s1 string";
+    s = s1;
+    std::cout << s << " " << s.size();
+
+    std::string S = "abcde", S1 = S;
 }
