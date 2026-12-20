@@ -1,12 +1,8 @@
 #include "String.hpp"
-#include <string>
+#include <iostream>
 
 int main()
 {
-    String S;
-    std::string s = "aqwertyuiop[]aaaa";
-
-    S += "abcdefg";
-
-    std::cout << S.capacity() << " " << S.size() << " - " << s.capacity() << " " << s.size();
+    String S = "Charan Teja Kodi";
+    std::cout << S;
 }

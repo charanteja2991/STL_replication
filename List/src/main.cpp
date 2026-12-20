@@ -1,14 +1,15 @@
+#include "../../String/include/String.hpp"
 #include "List.hpp"
-#include <iostream>
 
 int main()
 {
-    List<int> l;
+    List<String> l;
+    String name = "Charan Teja Kodi";
 
-    for (int i = 0; 10; i++)
+    for (int i = 1; i <= 1000; i++)
     {
-        l.push_back(i);
-        std::cout << l.back() << '\n';
+        l.push_back(name);
     }
-    std::cout << l.size();
+    l.print();
+    std::cout << '\n' << l.size();
 }
