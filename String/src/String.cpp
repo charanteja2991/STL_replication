@@ -4,10 +4,7 @@
 using uint = unsigned int;
 
 // default constructor
-String::String()
-    : the_string(nullptr), last_index(the_string), last_char(the_string)
-{
-}
+String::String() : the_string(nullptr), last_index(the_string), last_char(the_string) {}
 
 /****************** COPY CONSTRUCTOR AND CONSTRUCTOR FOR CONST CHAR
  * *******************/
@@ -84,7 +81,7 @@ String &String::operator+=(const String &other_string)
 {
     if (capacity() < size() + other_string.size())
     {
-        increase_capacity(other_string.size() / size())
+        increase_capacity(other_string.size() / size());
     }
 
     return *this;
@@ -137,8 +134,7 @@ unsigned int String::capacity() const
 
 void String::increase_capacity(uint increase_by) noexcept
 {
-    uint old_capacity = (last_index - the_string),
-         new_capacity = increase_by * old_capacity;
+    uint old_capacity = (last_index - the_string), new_capacity = increase_by * old_capacity;
     char *new_string = new char[new_capacity];
 
     for (uint index = 0; index < old_capacity; index++)

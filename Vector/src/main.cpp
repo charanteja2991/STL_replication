@@ -1,19 +1,17 @@
 #include "Vector.hpp"
 #include <iostream>
+#include <vector>
 
 int main()
 {
     Vector<int> a;
-    a.push_back(1);
-    a.push_back(2);
-    a.push_back(1);
-    a.push_back(2);
-    a.push_back(1);
-    a.push_back(2);
-    a.push_back(1);
-    a.push_back(2);
-    a.push_back(1);
-    a.push_back(2);
+    std::vector<int> b;
 
-    std::cout << a.size() << " " << a.capacity();
+    for (int i = 1; i <= 10; i++)
+    {
+        a.push_back(i);
+        // std::cout << "\n" << a.size() << " " << a.capacity();
+    }
+
+    std::cout << '\n' << a.size() << " " << a.capacity() << " " << a[0];
 }
