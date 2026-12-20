@@ -122,19 +122,20 @@ String::~String() noexcept
         delete[] the_string;
 }
 
-unsigned int String::size() const
+uint String::size() const
 {
     return last_char - the_string;
 }
 
-unsigned int String::capacity() const
+uint String::capacity() const
 {
     return last_index - the_string;
 }
 
 void String::increase_capacity(uint increase_by) noexcept
 {
-    uint old_capacity = (last_index - the_string), new_capacity = increase_by * old_capacity;
+    uint old_capacity = (last_index - the_string),
+         new_capacity = old_capacity == 0 ? increase_by : increase_by * old_capacity;
     char *new_string = new char[new_capacity];
 
     for (uint index = 0; index < old_capacity; index++)
@@ -146,5 +147,6 @@ void String::increase_capacity(uint increase_by) noexcept
     delete[] the_string;
 
     the_string = new_string;
-    last_index = &the_string[new_capacity + 1];
+    last_char = &the_string[old_capacity];
+    last_index = &the_string[new_capacity];
 }

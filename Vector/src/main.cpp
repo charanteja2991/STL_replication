@@ -7,11 +7,14 @@ int main()
     Vector<int> a;
     std::vector<int> b;
 
-    for (int i = 1; i <= 10; i++)
+    for (uint i = 1; 100; i++)
     {
         a.push_back(i);
-        // std::cout << "\n" << a.size() << " " << a.capacity();
     }
 
-    std::cout << '\n' << a.size() << " " << a.capacity() << " " << a[0];
+    int *ptr = &a[3];
+
+    std::cout << *ptr;
+    ptr++;
+    std::cout << *ptr;
 }

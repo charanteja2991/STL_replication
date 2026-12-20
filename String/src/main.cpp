@@ -3,11 +3,10 @@
 
 int main()
 {
-    String s = "abcdefg\0hi";
-    String s1(s);
-    std::cout << s << " " << s.size() << '\n';
-    std::cout << s1 << " " << s1.size() << '\n';
+    String S;
+    std::string s = "aqwertyuiop[]aaaa";
 
-    std::string S = "abcde\0efghi", S1 = S;
-    std::cout << S << " " << S.size() << " " << S.capacity();
+    S += "abcdefg";
+
+    std::cout << S.capacity() << " " << S.size() << " - " << s.capacity() << " " << s.size();
 }
